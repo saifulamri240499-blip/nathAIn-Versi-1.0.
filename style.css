@@ -1,0 +1,302 @@
+body {
+    font-family: 'Inter', 'Hurme Geometric Sans', Arial, sans-serif;
+    background-color: #050B14;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.dashboard-container {
+    display: flex;
+    width: 680px;
+    height: 610px;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* SISI KIRI: Navy */
+.left-pane {
+    background-color: #0B192C;
+    width: 58%;
+    padding: 16px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+/* Header Atas: Logo Gambar & Pengaturan */
+.top-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
+}
+
+.brand-logo {
+    height: 28px; /* Atur tinggi logo (bisa diubah ke 24px - 32px sesuai kebutuhan) */
+    width: auto;
+    object-fit: contain;
+}
+
+#settingsBtn {
+    background-color: #0B192C;
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+#settingsBtn:hover {
+    background-color: #12243d;
+    border-color: #14C38E;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 3px;
+}
+
+.input-group label {
+    color: #ffffff;
+    font-size: 10px;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.input-group input[type="text"],
+.input-group input[type="number"],
+.input-group select {
+    background-color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    outline: none;
+    font-family: inherit;
+    color: #333;
+}
+
+/* Kotak Paste & Tombol Hapus (X) */
+.paste-box {
+    background-color: #ffffff;
+    border: 1px dashed #008DDA;
+    border-radius: 6px;
+    padding: 3px;
+    text-align: center;
+    font-size: 10px;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+    position: relative;
+}
+
+.browse-link {
+    color: #008DDA;
+    text-decoration: underline;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#removeImgBtn {
+    background: #ff4d4d;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    font-size: 8px;
+    cursor: pointer;
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#removeImgBtn:hover {
+    background: #cc0000;
+}
+
+/* Baris Dropdown Jenis & Ratio */
+.row-inputs {
+    display: flex;
+    gap: 8px;
+}
+
+.flex-1 {
+    flex: 1;
+}
+
+/* Tombol Start */
+#generateBtn {
+    background-color: #14C38E;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+    margin-top: 4px;
+}
+
+#generateBtn:hover {
+    background-color: #0fb281;
+}
+
+/* SISI KANAN: Tosca */
+.right-pane {
+    background-color: #14C38E;
+    width: 42%;
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.output-header {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.output-box-wrapper {
+    background-color: #ffffff;
+    border-radius: 10px;
+    flex: 1;
+    padding: 10px;
+    overflow-y: auto;
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: column;
+}
+
+.output-content {
+    font-size: 11px;
+    color: #333;
+    line-height: 1.5;
+}
+
+.placeholder-text {
+    color: #b0b0b0;
+}
+
+.output-content p {
+    margin: 0 0 12px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed #e0e0e0;
+}
+
+.output-content p:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
+}
+
+/* Tombol Salin Promt */
+#copyBtn {
+    background-color: #0B192C;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.2s;
+}
+
+#copyBtn:hover {
+    background-color: #050b14;
+}
+
+/* MODAL STYLING */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background-color: #0B192C;
+    border: 1px solid #14C38E;
+    padding: 20px;
+    border-radius: 10px;
+    width: 300px;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-content h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+    font-size: 15px;
+    color: #14C38E;
+}
+
+.modal-content p {
+    font-size: 11px;
+    color: #ccc;
+    margin-bottom: 12px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 15px;
+    font-size: 11px;
+    box-sizing: border-box;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+#saveApiKeyBtn {
+    background-color: #14C38E;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 11px;
+}
+
+#closeModalBtn {
+    background-color: #ff4d4d;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 11px;
+}

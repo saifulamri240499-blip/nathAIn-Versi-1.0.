@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>nathAIn</title>
+    
+    <!-- Favicon Aplikasi -->
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- BAGIAN KIRI: Navy -->
+        <div class="left-pane">
+            
+            <!-- Header Atas: Logo Gambar & Tombol Pengaturan -->
+            <div class="top-header-row">
+                <img src="logo.png" alt="Logo" class="brand-logo">
+                <button id="settingsBtn" title="Pengaturan API Key">⚙️ Pengaturan</button>
+            </div>
+
+            <div class="input-group">
+                <label>1. ketik manual</label>
+                <input type="text" id="userText" placeholder="Contoh: Kucing astronot...">
+            </div>
+
+            <div class="input-group">
+                <label>2. paste foto/vector</label>
+                <div class="paste-box" id="pasteBox" tabindex="0">
+                    <input type="file" id="userImage" accept="image/*" style="display: none;">
+                    <span id="pasteBoxText">Tekan <b>Ctrl + V</b> atau <label for="userImage" class="browse-link">Cari File</label></span>
+                    
+                    <div id="previewContainer" style="display: none; position: relative; align-items: center; justify-content: center;">
+                        <img id="imagePreview" src="" alt="Preview" style="max-width: 100%; max-height: 30px; border-radius: 4px;">
+                        <button type="button" id="removeImgBtn" title="Hapus Foto">❌</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Baris Pilihan Jenis & Rasio (Sejajar) -->
+            <div class="row-inputs">
+                <div class="input-group flex-1">
+                    <label>jenis:</label>
+                    <select id="typeSelect">
+                        <option value="Vector">Vector</option>
+                        <option value="Photo">Photo</option>
+                    </select>
+                </div>
+
+                <div class="input-group flex-1">
+                    <label>ratio:</label>
+                    <select id="ratioSelect">
+                        <option value="--ar 1:1">1:1 (Square)</option>
+                        <option value="--ar 16:9">16:9 (Landscape)</option>
+                        <option value="--ar 9:16">9:16 (Portrait/Story)</option>
+                        <option value="--ar 4:3">4:3 (Standard)</option>
+                        <option value="--ar 3:4">3:4 (Vertical)</option>
+                        <option value="--ar 3:2">3:2 (Classic DSLR)</option>
+                        <option value="--ar 2:3">2:3 (Vertical DSLR)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>style:</label>
+                <select id="styleSelect">
+                    <option value="None">None</option>
+                    <option value="Flat Design">Flat Design</option>
+                    <option value="Kawaii / Cute">Kawaii / Cute</option>
+                    <option value="Line Art / Monoline">Line Art / Monoline</option>
+                    <option value="Doodle">Doodle</option>
+                    <option value="Mascot Character">Mascot Character</option>
+                    <option value="Isometric">Isometric</option>
+                    <option value="Badge / Emblem">Badge / Emblem</option>
+                    <option value="Pop Art / Retro">Pop Art / Retro</option>
+                    <option value="Minimalist">Minimalist</option>
+                    <option value="icon set">icon set</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>kategori:</label>
+                <select id="categorySelect">
+                    <option value="None">None</option>
+                    <option value="Business & Finance">Business & Finance</option>
+                    <option value="Technology & Digital">Technology & Digital</option>
+                    <option value="Lifestyle & Daily Activity">Lifestyle & Daily Activity</option>
+                    <option value="Event & Holiday">Event & Holiday</option>
+                    <option value="Marketing & Social Media">Marketing & Social Media</option>
+                    <option value="Education & Kids">Education & Kids</option>
+                    <option value="Health & Medical">Health & Medical</option>
+                    <option value="Nature & Environment">Nature & Environment</option>
+                    <option value="Food & Beverage">Food & Beverage</option>
+                    <option value="Travel & Tourism">Travel & Tourism</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>jumlah:</label>
+                <input type="number" id="amountInput" value="1" min="1" max="10">
+            </div>
+
+            <button id="generateBtn">
+                <span id="btnText">start</span>
+                <span id="loadingIcon" style="display: none;">⏳ Memproses...</span>
+            </button>
+        </div>
+
+        <!-- BAGIAN KANAN: Tosca (Output Hasil) -->
+        <div class="right-pane">
+            <div class="output-header">hasil promt</div>
+            
+            <div class="output-box-wrapper">
+                <div id="resultPrompt" class="output-content">
+                    <span class="placeholder-text">hasil promt</span>
+                </div>
+            </div>
+
+            <button id="copyBtn">salin promt</button>
+        </div>
+
+    </div>
+
+    <!-- MODAL PENGATURAN API KEY -->
+    <div id="settingsModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content">
+            <h3>Pengaturan API Key</h3>
+            <p>Masukkan API Key Anda untuk penggunaan publikasi online:</p>
+            <input type="password" id="modalApiKeyInput" placeholder="Contoh: sk-xxxx...">
+            <div class="modal-buttons">
+                <button id="saveApiKeyBtn">Save</button>
+                <button id="closeModalBtn">Batal</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
